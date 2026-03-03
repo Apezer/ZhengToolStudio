@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F9FA">
+    <title>无线剪切板 - ZhengToolStudio</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/clipboard.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/sidebar.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="sidebar-toggle btn-icon" id="sidebar-toggle" aria-label="切换侧边栏">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <span class="sidebar-brand-text sidebar-text">
+                <span class="brand-accent">Zheng</span>ToolStudio
+            </span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html" class="sidebar-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                </svg>
+                <span class="sidebar-text">所有工具</span>
+            </a>
+            <a href="clipboard.html" class="sidebar-nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="sidebar-text">无线剪切板</span>
+            </a>
+            <span class="sidebar-nav-item disabled">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span class="sidebar-text">更多工具</span>
+            </span>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" title="切换主题" aria-label="切换深色/浅色模式">
+                <span class="toggle-thumb">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </span>
+            </button>
+            <span class="sidebar-text sidebar-theme-label">主题</span>
+        </div>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="clipboard-header">
+            <a href="../index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>返回</span>
+            </a>
+            <h1 class="header-title">无线剪切板</h1>
+            <div class="header-right">
+                <button class="theme-toggle" title="切换主题" aria-label="切换深色/浅色模式">
+                    <span class="toggle-thumb">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </span>
+                </button>
+                <button class="donate-btn" id="donate-btn" title="赞赏支持">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>赞赏支持</span>
+                </button>
+                <div class="status-indicator">
+                    <span id="status-dot" class="status-dot"></span>
+                    <span id="status-text">未连接</span>
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <main class="clipboard-main">
+                <!-- Connect Section -->
+                <section id="connect-section" class="card room-panel">
+                    <div class="room-actions">
+                        <div class="room-action-card">
+                            <h2>创建房间</h2>
+                            <p>生成房间码，分享给另一台设备</p>
+                            <button id="create-room-btn" class="btn btn-primary">创建房间</button>
+                        </div>
+                        <div class="room-divider"><span>或</span></div>
+                        <div class="room-action-card">
+                            <h2>加入房间</h2>
+                            <p>输入另一台设备上显示的房间码</p>
+                            <input id="room-code-input" type="text" maxlength="4"
+                                   placeholder="输入房间码" class="room-code-input"
+                                   inputmode="numeric" pattern="[0-9]*"
+                                   autocomplete="off" spellcheck="false">
+                            <button id="join-room-btn" class="btn btn-outline" disabled>加入</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Connected Info Section -->
+                <section id="connected-section" class="card room-info hidden">
+                    <div class="room-info-row">
+                        <div class="room-info-item">
+                            <span class="label">房间码</span>
+                            <span id="room-code-display" class="room-code-value">----</span>
+                            <button id="copy-code-btn" class="btn-icon" title="复制房间码">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="room-info-item">
+                            <span class="label">设备数</span>
+                            <span id="peer-count">1</span>
+                        </div>
+                        <button id="disconnect-btn" class="btn btn-danger-outline">断开连接</button>
+                    </div>
+                </section>
+
+                <!-- Clipboard Section: Two-column send -->
+                <section id="clipboard-section" class="hidden">
+                    <div class="send-grid">
+                        <!-- Left: Text -->
+                        <div class="card clipboard-card send-card">
+                            <div class="card-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                                <label for="text-input" class="label">发送文本</label>
+                            </div>
+                            <textarea id="text-input" class="text-input" rows="8"
+                                      placeholder="在此输入或粘贴文本..."></textarea>
+                            <div class="text-actions">
+                                <button id="send-btn" class="btn btn-primary btn-full">发送文本</button>
+                                <button id="clear-text-btn" class="btn clear-text-btn" title="清空文本">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Image -->
+                        <div class="card clipboard-card send-card">
+                            <div class="card-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <label class="label">发送图片</label>
+                            </div>
+                            <div id="image-drop-zone" class="image-drop-zone">
+                                <input type="file" id="image-input" accept="image/*" hidden>
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <p>点击选择或拖拽图片到此处</p>
+                                <span class="image-drop-hint">支持 JPG / PNG / GIF，最大 5MB</span>
+                            </div>
+                            <div id="image-preview-wrap" class="image-preview-wrap hidden">
+                                <img id="image-preview" class="image-preview" alt="预览">
+                                <button id="image-remove-btn" class="btn-icon image-remove-btn" title="移除图片">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button id="send-image-btn" class="btn btn-primary btn-full hidden">发送图片</button>
+                        </div>
+                    </div>
+
+                    <!-- Received: full width below -->
+                    <div class="card clipboard-card received-card">
+                        <div class="card-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                            </svg>
+                            <label class="label">接收到的内容</label>
+                        </div>
+                        <div id="received-text" class="received-text-display placeholder">
+                            等待其他设备发送内容...
+                        </div>
+                        <div id="received-image-wrap" class="received-image-wrap hidden">
+                            <img id="received-image" class="received-image" alt="接收的图片">
+                        </div>
+                        <div class="received-actions">
+                            <button id="copy-received-btn" class="btn btn-outline btn-full">复制文本</button>
+                            <a id="download-received-btn" class="btn btn-outline btn-full hidden" download="image.png">保存图片</a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="donate-modal-backdrop" id="donate-modal-backdrop">
+        <div class="donate-modal" id="donate-modal">
+            <button class="donate-modal-close btn-icon" id="donate-modal-close" aria-label="关闭">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Heart Icon Badge -->
+            <div class="donate-heart-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+                </svg>
+            </div>
+
+            <!-- Large Heading -->
+            <h2 class="donate-modal-title">您的支持<br><span class="gradient-text">是我们前进最大的动力</span></h2>
+
+            <!-- Description -->
+            <p class="donate-modal-desc">ZhengToolStudio 是由独立开发者用心打造的纯净工具集。我们始终坚持<strong>无广告、无干扰</strong>的产品理念，您的每一份支持，都将直接用于服务器运维与新功能研发。</p>
+
+            <!-- Feature Tags -->
+            <div class="donate-features">
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                        <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                        <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                    </svg>
+                    <span>服务器运维</span>
+                </div>
+                <div class="donate-feature-divider"></div>
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+                    </svg>
+                    <span>功能迭代</span>
+                </div>
+                <div class="donate-feature-divider"></div>
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2v2"></path>
+                        <path d="M14 2v2"></path>
+                        <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path>
+                        <path d="M6 2v2"></path>
+                    </svg>
+                    <span>开发者咖啡</span>
+                </div>
+            </div>
+
+            <!-- Payment Cards -->
+            <div class="donate-pay-grid">
+                <div class="donate-pay-card donate-pay-card-wechat">
+                    <div class="donate-pay-glow"></div>
+                    <div class="donate-pay-icon donate-pay-wechat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                            <path d="M12 18h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="donate-pay-title">微信支付</h3>
+                    <p class="donate-pay-hint">微信扫一扫，金额随意</p>
+                    <div class="donate-qr-wrap">
+                        <div class="donate-qr-inner">
+                            <img src="../images/wechat-qr.png" alt="微信赞赏码" class="donate-qr-img">
+                        </div>
+                        <div class="donate-qr-corner donate-qr-corner-tl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-tr"></div>
+                        <div class="donate-qr-corner donate-qr-corner-bl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-br"></div>
+                    </div>
+                </div>
+                <div class="donate-pay-card donate-pay-card-alipay">
+                    <div class="donate-pay-glow"></div>
+                    <div class="donate-pay-icon donate-pay-alipay">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                            <path d="M7 12h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="donate-pay-title">支付宝</h3>
+                    <p class="donate-pay-hint">支付宝扫一扫，感谢支持</p>
+                    <div class="donate-qr-wrap">
+                        <div class="donate-qr-inner">
+                            <img src="../images/alipay-qr.png" alt="支付宝赞赏码" class="donate-qr-img">
+                        </div>
+                        <div class="donate-qr-corner donate-qr-corner-tl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-tr"></div>
+                        <div class="donate-qr-corner donate-qr-corner-bl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-br"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/ws-manager.js"></script>
+    <script src="../js/clipboard-app.js"></script>
+    <script src="../js/donation.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* ===== Home Page Styles ===== */
+
+/* ----- Sticky Header ----- */
+.home-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-12) var(--sp-24);
+    background: rgba(248, 249, 250, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--md-outline-variant);
+}
+
+[data-theme="dark"] .home-header {
+    background: rgba(30, 30, 30, 0.92);
+}
+
+.home-header-left {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-12);
+}
+
+.home-header h1 {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    color: var(--md-on-surface);
+    white-space: nowrap;
+}
+
+.home-header p {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+}
+
+.home-header .home-header-right {
+    position: absolute;
+    right: var(--sp-16);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+}
+
+/* Gradient accent on brand name */
+.brand-accent {
+    background: linear-gradient(135deg, var(--md-primary), #5B9CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== Tool Card Grid ===== */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--sp-20);
+    padding-top: var(--sp-24);
+    padding-bottom: var(--sp-48);
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-32);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--elevation-4);
+    color: inherit;
+    border-color: var(--md-primary-container);
+}
+
+.tool-card-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--shape-lg);
+    background: var(--md-primary-container);
+    color: var(--md-primary);
+    margin-bottom: var(--sp-20);
+    transition: transform var(--motion-std);
+}
+
+.tool-card:hover .tool-card-icon {
+    transform: scale(1.08);
+}
+
+.tool-card h2 {
+    font-size: var(--fs-title);
+    font-weight: 600;
+    margin-bottom: var(--sp-8);
+    color: var(--md-on-surface);
+}
+
+.tool-card p {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface-variant);
+    flex: 1;
+    margin-bottom: var(--sp-20);
+    line-height: 1.65;
+}
+
+.tool-card-link {
+    font-size: var(--fs-label);
+    font-weight: 500;
+    color: var(--md-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    transition: gap var(--motion-std);
+}
+
+.tool-card:hover .tool-card-link {
+    gap: var(--sp-8);
+}
+
+.tool-card-link::after {
+    content: '\2192';
+    transition: transform var(--motion-std);
+}
+
+.tool-card:hover .tool-card-link::after {
+    transform: translateX(2px);
+}
+
+/* ===== Coming Soon Card ===== */
+.tool-card.coming-soon {
+    opacity: 0.45;
+    cursor: default;
+    border: 2px dashed var(--md-outline);
+    box-shadow: none;
+    background: transparent;
+}
+
+.tool-card.coming-soon:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--md-outline);
+}
+
+.tool-card.coming-soon:hover .tool-card-icon {
+    transform: none;
+}
+
+/* ===== Footer ===== */
+.home-footer {
+    text-align: center;
+    padding: var(--sp-24) 0;
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-caption);
+    border-top: 1px solid var(--md-outline-variant);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .home-header-left {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--sp-4);
+    }
+
+    .home-header h1 {
+        font-size: var(--fs-body);
+    }
+
+    .home-header p {
+        font-size: var(--fs-caption);
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+        gap: var(--sp-16);
+    }
+
+    .tool-card {
+        padding: var(--sp-24);
+    }
+}

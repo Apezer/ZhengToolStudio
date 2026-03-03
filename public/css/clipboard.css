@@ -1,0 +1,513 @@
+/* ===== Clipboard Tool Page ===== */
+
+/* ----- Sticky Header ----- */
+.clipboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: var(--sp-12) var(--sp-24);
+    background: rgba(248, 249, 250, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--md-outline-variant);
+    gap: var(--sp-12);
+}
+
+[data-theme="dark"] .clipboard-header {
+    background: rgba(30, 30, 30, 0.92);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    color: var(--md-primary);
+    text-decoration: none;
+    font-size: var(--fs-label);
+    font-weight: 500;
+    padding: var(--sp-4) var(--sp-8);
+    border-radius: var(--shape-sm);
+    transition: background var(--motion-std);
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background: var(--md-primary-light);
+}
+
+.header-title {
+    flex: 1;
+    font-size: var(--fs-title);
+    font-weight: 600;
+    color: var(--md-on-surface);
+    text-align: center;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-label);
+    color: var(--md-on-surface-variant);
+    padding: var(--sp-4) var(--sp-12);
+    border-radius: var(--shape-full);
+    background: var(--md-surface-dim);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--md-on-surface-variant);
+}
+
+.status-dot.connected {
+    background: var(--md-success);
+    animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ----- Main content ----- */
+.clipboard-main {
+    padding: var(--sp-8) 0 var(--sp-48);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-20);
+}
+
+/* ----- Room Panel ----- */
+.room-panel {
+    text-align: center;
+    padding: var(--sp-32);
+}
+
+.room-actions {
+    display: flex;
+    align-items: stretch;
+    gap: var(--sp-24);
+}
+
+.room-action-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-12);
+    padding: var(--sp-24);
+    border-radius: var(--shape-lg);
+    transition: background var(--motion-std);
+}
+
+.room-action-card:hover {
+    background: var(--md-surface-container);
+}
+
+.room-action-card h2 {
+    font-size: var(--fs-title);
+    font-weight: 600;
+    color: var(--md-on-surface);
+}
+
+.room-action-card p {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface-variant);
+    margin-bottom: var(--sp-4);
+    line-height: 1.5;
+}
+
+/* Divider */
+.room-divider {
+    display: flex;
+    align-items: center;
+    color: var(--md-outline);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.room-divider span {
+    padding: var(--sp-8);
+    color: var(--md-on-surface-variant);
+}
+
+/* Room code input - MD3 style */
+.room-code-input {
+    width: 160px;
+    padding: var(--sp-12);
+    font-size: var(--fs-headline);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    color: var(--md-on-surface);
+    background: var(--md-surface-dim);
+    border: 2px solid transparent;
+    border-radius: var(--shape-md);
+    outline: none;
+    transition: all var(--motion-std);
+}
+
+.room-code-input::placeholder {
+    font-size: var(--fs-label);
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--md-on-surface-variant);
+}
+
+.room-code-input:focus {
+    background: var(--md-surface);
+    border-color: var(--md-primary);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+/* ----- Connected Info Section ----- */
+.room-info {
+    text-align: center;
+    background: linear-gradient(135deg, var(--md-surface), var(--md-primary-container));
+    border: 1px solid var(--md-primary-container);
+}
+
+.room-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-24);
+    flex-wrap: wrap;
+}
+
+.room-info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+}
+
+.room-code-value {
+    font-size: var(--fs-headline);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    letter-spacing: 0.35em;
+    color: var(--md-primary);
+}
+
+#peer-count {
+    font-weight: 600;
+    font-size: var(--fs-title);
+    color: var(--md-on-surface);
+}
+
+/* ===== Two-Column Send Grid ===== */
+.send-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-20);
+    margin-bottom: var(--sp-20);
+}
+
+/* ----- Send Card (shared by text & image) ----- */
+.send-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    transition: transform var(--motion-std), box-shadow var(--motion-std);
+}
+
+.send-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--elevation-4);
+}
+
+/* ----- Card Header (icon + label) ----- */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    color: var(--md-on-surface);
+}
+
+.card-header svg {
+    color: var(--md-primary);
+    flex-shrink: 0;
+}
+
+.card-header .label {
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+/* ----- Clipboard Area ----- */
+.clipboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+}
+
+.clipboard-card .label {
+    margin-bottom: 0;
+}
+
+/* Textarea - MD3 filled field */
+.text-input {
+    width: 100%;
+    flex: 1;
+    min-height: 160px;
+    padding: var(--sp-16);
+    font-size: var(--fs-body);
+    font-family: var(--font-family);
+    color: var(--md-on-surface);
+    background: var(--md-surface-dim);
+    border: 2px solid transparent;
+    border-radius: var(--shape-md);
+    resize: vertical;
+    outline: none;
+    transition: all var(--motion-std);
+    line-height: 1.65;
+}
+
+.text-input::placeholder {
+    color: var(--md-on-surface-variant);
+}
+
+.text-input:focus {
+    background: var(--md-surface);
+    border-color: var(--md-primary);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
+}
+
+/* Text action row */
+.text-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+}
+
+.clear-text-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--shape-full);
+    background: rgba(234, 67, 53, 0.08);
+    color: var(--md-on-surface-variant);
+    box-shadow: var(--elevation-1);
+}
+
+.clear-text-btn:hover:not(:disabled) {
+    color: var(--md-error);
+    background: rgba(234, 67, 53, 0.15);
+    box-shadow: var(--elevation-2);
+}
+
+/* Received text display */
+.received-text-display {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--sp-16);
+    font-size: var(--fs-body);
+    background: var(--md-surface-dim);
+    border: 2px solid transparent;
+    border-radius: var(--shape-md);
+    color: var(--md-on-surface);
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-all;
+    transition: all var(--motion-std);
+}
+
+.received-text-display.placeholder {
+    color: var(--md-on-surface-variant);
+    font-style: italic;
+}
+
+/* Received card accent */
+.received-card {
+    border-left: 4px solid var(--md-success);
+    position: relative;
+}
+
+.received-actions {
+    display: flex;
+    gap: var(--sp-12);
+}
+
+.received-actions .btn-full {
+    flex: 1;
+}
+
+/* ----- Image Upload Zone ----- */
+.image-drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    flex: 1;
+    min-height: 160px;
+    padding: var(--sp-32) var(--sp-16);
+    background: var(--md-surface-dim);
+    border: 2px dashed var(--md-outline);
+    border-radius: var(--shape-md);
+    cursor: pointer;
+    transition: all var(--motion-std);
+    color: var(--md-on-surface-variant);
+}
+
+.image-drop-zone:hover,
+.image-drop-zone.dragover {
+    border-color: var(--md-primary);
+    background: var(--md-primary-light);
+    color: var(--md-primary);
+}
+
+.image-drop-zone p {
+    font-size: var(--fs-label);
+    font-weight: 500;
+    margin: 0;
+}
+
+.image-drop-hint {
+    font-size: var(--fs-caption);
+    color: var(--md-on-surface-variant);
+}
+
+/* Image preview */
+.image-preview-wrap {
+    position: relative;
+    border-radius: var(--shape-md);
+    overflow: hidden;
+    background: var(--md-surface-dim);
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: var(--shape-md);
+}
+
+.image-remove-btn {
+    position: absolute;
+    top: var(--sp-8);
+    right: var(--sp-8);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
+.image-remove-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Received image */
+.received-image-wrap {
+    border-radius: var(--shape-md);
+    overflow: hidden;
+    background: var(--md-surface-dim);
+}
+
+.received-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: var(--shape-md);
+}
+
+/* ===== Section enter animation ===== */
+#connected-section,
+#clipboard-section {
+    animation: slideUp 0.35s var(--motion-decel);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+    .send-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .clipboard-header {
+        padding: var(--sp-8) var(--sp-12);
+    }
+
+    .back-link span {
+        display: none;
+    }
+
+    .header-title {
+        font-size: var(--fs-body);
+    }
+
+    .room-actions {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .room-action-card {
+        padding: var(--sp-20);
+    }
+
+    .room-divider {
+        flex-direction: row;
+        padding: 0 var(--sp-16);
+    }
+
+    .room-divider::before,
+    .room-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--md-outline-variant);
+    }
+
+    .room-code-value {
+        font-size: var(--fs-title);
+    }
+
+    .room-info-row {
+        gap: var(--sp-16);
+    }
+
+    .text-input {
+        min-height: 120px;
+    }
+
+    .image-drop-zone {
+        min-height: 120px;
+    }
+
+    /* Disable hover lift on touch devices */
+    .send-card:hover {
+        transform: none;
+        box-shadow: var(--elevation-1);
+    }
+
+    /* Large touch targets on mobile */
+    .btn {
+        min-height: 48px;
+        font-size: var(--fs-body);
+    }
+}
