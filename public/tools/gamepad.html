@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F9FA">
+    <title>手柄测试 - ZhengToolStudio</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/clipboard.css">
+    <link rel="stylesheet" href="../css/gamepad.css">
+    <script src="../js/theme.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/ip-display.js" defer></script>
+</head>
+<body>
+    <nav class="mobile-nav" id="mobile-nav">
+        <button class="mobile-nav-toggle btn-icon" id="mobile-nav-toggle" aria-label="打开菜单">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <span class="mobile-nav-brand"><span class="brand-accent">Zheng</span>ToolStudio</span>
+        <div class="mobile-nav-actions">
+            <button class="donate-btn-mobile" id="donate-btn-mobile" title="赞赏支持">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="sidebar-toggle btn-icon" id="sidebar-toggle" aria-label="切换侧边栏">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <span class="sidebar-brand-text sidebar-text">
+                <span class="brand-accent">Zheng</span>ToolStudio
+            </span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html" class="sidebar-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                </svg>
+                <span class="sidebar-text">所有工具</span>
+            </a>
+            <a href="clipboard.html" class="sidebar-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="sidebar-text">无线剪切板</span>
+            </a>
+            <a href="gamepad.html" class="sidebar-nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="6" y1="12" x2="10" y2="12"></line>
+                    <line x1="8" y1="10" x2="8" y2="14"></line>
+                    <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                    <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                    <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                </svg>
+                <span class="sidebar-text">手柄测试</span>
+            </a>
+            <span class="sidebar-nav-item disabled">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span class="sidebar-text">更多工具</span>
+            </span>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="ip-display" id="ip-display">
+                <div class="ip-copy-toast" id="ip-copy-toast">已复制</div>
+                <svg class="ip-display-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span class="ip-display-text sidebar-text">访问 IP：<div class="ip-spinner" id="ip-spinner"></div><span class="ip-display-value" id="ip-value" style="display:none"></span></span>
+            </div>
+            <div class="online-indicator">
+                <span class="online-dot" id="online-dot"></span>
+                <span class="online-text sidebar-text">当前在线：<span class="online-count-num" id="online-count">0</span> 人</span>
+            </div>
+            <div class="sidebar-footer-row">
+                <button class="theme-toggle" title="切换主题" aria-label="切换深色/浅色模式">
+                    <span class="toggle-thumb">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </span>
+                </button>
+                <span class="sidebar-text sidebar-theme-label">主题</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="main-content">
+        <header class="gamepad-header">
+            <a href="../index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>返回</span>
+            </a>
+            <h1 class="header-title">手柄测试</h1>
+            <div class="header-right">
+                <button class="theme-toggle" title="切换主题" aria-label="切换深色/浅色模式">
+                    <span class="toggle-thumb">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </span>
+                </button>
+                <button class="donate-btn" id="donate-btn" title="赞赏支持">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>赞赏支持</span>
+                </button>
+                <div class="status-indicator">
+                    <span id="status-dot" class="status-dot"></span>
+                    <span id="status-text">未连接</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <main class="gamepad-main">
+                <section class="card empty-state hidden" id="gamepad-empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                        <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                        <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                        <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                    </svg>
+                    <p>等待手柄输入</p>
+                </section>
+
+                <section id="gamepad-dashboard" class="gamepad-layout">
+                    <div class="card gamepad-card">
+                        <div class="gamepad-card-header visual-card-header">
+                            <div>
+                                <div class="gamepad-card-title">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                                        <line x1="6" y1="12" x2="10" y2="12"></line>
+                                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                                    </svg>
+                                    手柄可视化
+                                </div>
+                                <p class="visual-subtitle">请连接手柄并按任意键</p>
+                                <div class="gamepad-device-meta" id="gamepad-device-meta">
+                                    <span class="gamepad-pill">请连接手柄并按任意键</span>
+                                </div>
+                                <div class="gamepad-device-name visually-hidden" id="gamepad-device-name">未检测到手柄</div>
+                            </div>
+                            <div class="visual-header-tools">
+                                <div class="player-tabs" aria-label="玩家槽位">
+                                    <span class="player-tab active">P1</span>
+                                    <span class="player-tab">P2</span>
+                                    <span class="player-tab">P3</span>
+                                    <span class="player-tab">P4</span>
+                                </div>
+                                <div class="gamepad-actions">
+                                    <button class="btn btn-outline" id="refresh-gamepads-btn">刷新</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="controller-visual xbox-visual">
+                            <div class="xbox-controller-stage">
+                                <div id="gamepad-controller" class="xbox-controller active">
+                                    <div class="triggers">
+                                        <div data-name="button-left-shoulder-bottom" class="trigger left"></div>
+                                        <div data-name="button-right-shoulder-bottom" class="trigger right"></div>
+                                    </div>
+                                    <div class="bumpers">
+                                        <div data-name="button-left-shoulder-top" class="bumper left"></div>
+                                        <div data-name="button-right-shoulder-top" class="bumper right"></div>
+                                    </div>
+                                    <div class="arrows">
+                                        <div data-name="button-select" class="back"></div>
+                                        <div data-name="button-start" class="start"></div>
+                                    </div>
+                                    <div class="quadrant p0" id="player-quadrant"></div>
+                                    <div class="abxy">
+                                        <div data-name="button-1" class="button a"></div>
+                                        <div data-name="button-2" class="button b"></div>
+                                        <div data-name="button-3" class="button x"></div>
+                                        <div data-name="button-4" class="button y"></div>
+                                    </div>
+                                    <div class="sticks">
+                                        <div data-name="stick-1" class="stick left"></div>
+                                        <div data-name="stick-2" class="stick right"></div>
+                                    </div>
+                                    <div class="dpad">
+                                        <div data-name="button-dpad-top" class="face up"></div>
+                                        <div data-name="button-dpad-bottom" class="face down"></div>
+                                        <div data-name="button-dpad-left" class="face left"></div>
+                                        <div data-name="button-dpad-right" class="face right"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visual-legend">
+                                <span><i class="legend-dot active"></i>按键按下</span>
+                                <span><i class="legend-dot idle"></i>等待输入</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card gamepad-card vibration-card">
+                        <div class="gamepad-card-title vibration-title-row">
+                            <div class="vibration-title-left">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 8a6 6 0 0 0 0 8"></path>
+                                    <path d="M3 5a10 10 0 0 0 0 14"></path>
+                                    <rect x="9" y="6" width="6" height="12" rx="3"></rect>
+                                    <path d="M18 8a6 6 0 0 1 0 8"></path>
+                                    <path d="M21 5a10 10 0 0 1 0 14"></path>
+                                </svg>
+                                震动测试
+                            </div>
+                            <div class="vibration-title-right">
+                                <span class="gamepad-pill" id="vibration-status-pill">未检测</span>
+                                <span class="metric-subtle" id="vibration-hint">连接支持震动的手柄后可测试</span>
+                            </div>
+                        </div>
+                        <div class="vibration-mode-grid">
+                            <button class="vibration-mode-btn" data-vibration-mode="light" disabled>
+                                <div class="vibration-mode-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9.7 21a4 4 0 0 1-2.7-1 4 4 0 0 1 .2-6l10-9.5a2.1 2.1 0 0 1 3 2.9L11 17"></path>
+                                        <path d="M19 12.2a6.5 6.5 0 0 1-1.8 4.6L7"></path>
+                                    </svg>
+                                </div>
+                                <div class="vibration-mode-text">
+                                    <strong>轻震</strong>
+                                    <span>短促提示感</span>
+                                </div>
+                                <span class="vibration-mode-params">弱马达 45% / 180ms</span>
+                            </button>
+                            <button class="vibration-mode-btn" data-vibration-mode="heavy" disabled>
+                                <div class="vibration-mode-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12l4-9 4 9"></path>
+                                        <path d="M22 12l-4 9-4-9"></path>
+                                        <path d="M10 3.2A9 9 0 0 1 14 3l.6.2"></path>
+                                        <path d="M10 20.8A9 9 0 0 0 14 21l.6-.2"></path>
+                                        <path d="M12 12h.01"></path>
+                                    </svg>
+                                </div>
+                                <div class="vibration-mode-text">
+                                    <strong>重震</strong>
+                                    <span>低频大力度</span>
+                                </div>
+                                <span class="vibration-mode-params">强马达 90% / 260ms</span>
+                            </button>
+                            <button class="vibration-mode-btn" data-vibration-mode="dual" disabled>
+                                <div class="vibration-mode-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 8a6 6 0 0 0 0 8"></path>
+                                        <path d="M3 5a10 10 0 0 0 0 14"></path>
+                                        <rect x="9" y="6" width="6" height="12" rx="3"></rect>
+                                        <path d="M18 8a6 6 0 0 1 0 8"></path>
+                                        <path d="M21 5a10 10 0 0 1 0 14"></path>
+                                    </svg>
+                                </div>
+                                <div class="vibration-mode-text">
+                                    <strong>双马达</strong>
+                                    <span>强弱一起测试</span>
+                                </div>
+                                <span class="vibration-mode-params">强 75% / 弱 45% / 320ms</span>
+                            </button>
+                            <button class="vibration-mode-btn" data-vibration-mode="pulse" disabled>
+                                <div class="vibration-mode-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12h4l3-9 4 18 3-9h6"></path>
+                                    </svg>
+                                </div>
+                                <div class="vibration-mode-text">
+                                    <strong>脉冲</strong>
+                                    <span>连续两段反馈</span>
+                                </div>
+                                <span class="vibration-mode-params">强 70% / 弱 25% / x2</span>
+                            </button>
+                        </div>
+                        <div class="vibration-visual-indicator" id="vibration-visual">
+                            <div class="vibration-wave">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gamepad-card">
+                        <div class="card gamepad-card">
+                            <div class="gamepad-card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 6v6l4 2"></path>
+                                </svg>
+                                状态
+                            </div>
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <h3>更新率</h3>
+                                    <div class="metric-value" id="hz-value">--</div>
+                                    <div class="metric-subtle">浏览器估算</div>
+                                </div>
+                                <div class="metric-item">
+                                    <h3>时间戳</h3>
+                                    <div class="metric-value" id="timestamp-value">--</div>
+                                    <div class="metric-subtle">Gamepad API</div>
+                                </div>
+                                <div class="metric-item">
+                                    <h3>摇杆漂移</h3>
+                                    <div class="metric-value" id="drift-value">0%</div>
+                                    <div class="metric-subtle">按当前死区判断</div>
+                                </div>
+                                <div class="metric-item">
+                                    <h3>震动</h3>
+                                    <div class="metric-value" id="vibration-value">--</div>
+                                    <div class="metric-subtle">浏览器与设备支持</div>
+                                </div>
+                            </div>
+                            <div class="axis-grid status-axis-grid">
+                                <div class="axis-item stick-status-card">
+                                    <div class="stick-status-head">
+                                        <h3>左摇杆</h3>
+                                        <span class="metric-subtle" id="axis-left-summary">0.000 / 0.000</span>
+                                    </div>
+                                    <div class="stick-status-body">
+                                        <div class="stick-mini" aria-label="左摇杆可视化">
+                                            <div class="stick-mini-cross horizontal"></div>
+                                            <div class="stick-mini-cross vertical"></div>
+                                            <div class="stick-mini-deadzone"></div>
+                                            <div class="stick-mini-dot" id="mini-left-stick-dot"></div>
+                                        </div>
+                                        <div class="axis-lines">
+                                            <div class="axis-row"><span>X</span><div class="axis-track"><div class="axis-fill" id="axis-left-x-fill"></div></div><span id="axis-left-x-value">0.000</span></div>
+                                            <div class="axis-row"><span>Y</span><div class="axis-track"><div class="axis-fill" id="axis-left-y-fill"></div></div><span id="axis-left-y-value">0.000</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="axis-item stick-status-card">
+                                    <div class="stick-status-head">
+                                        <h3>右摇杆</h3>
+                                        <span class="metric-subtle" id="axis-right-summary">0.000 / 0.000</span>
+                                    </div>
+                                    <div class="stick-status-body">
+                                        <div class="stick-mini" aria-label="右摇杆可视化">
+                                            <div class="stick-mini-cross horizontal"></div>
+                                            <div class="stick-mini-cross vertical"></div>
+                                            <div class="stick-mini-deadzone"></div>
+                                            <div class="stick-mini-dot" id="mini-right-stick-dot"></div>
+                                        </div>
+                                        <div class="axis-lines">
+                                            <div class="axis-row"><span>X</span><div class="axis-track"><div class="axis-fill" id="axis-right-x-fill"></div></div><span id="axis-right-x-value">0.000</span></div>
+                                            <div class="axis-row"><span>Y</span><div class="axis-track"><div class="axis-fill" id="axis-right-y-fill"></div></div><span id="axis-right-y-value">0.000</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trigger-status-grid">
+                                <div class="trigger-status-card">
+                                    <div class="trigger-status-head">
+                                        <h3>左扳机 LT</h3>
+                                        <span id="trigger-left-value">0.00</span>
+                                    </div>
+                                    <div class="trigger-status-track">
+                                        <div class="trigger-status-fill" id="trigger-left-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="trigger-status-card">
+                                    <div class="trigger-status-head">
+                                        <h3>右扳机 RT</h3>
+                                        <span id="trigger-right-value">0.00</span>
+                                    </div>
+                                    <div class="trigger-status-track">
+                                        <div class="trigger-status-fill" id="trigger-right-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card gamepad-card">
+                            <div class="gamepad-card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="8" cy="8" r="3"></circle>
+                                    <circle cx="16" cy="16" r="3"></circle>
+                                    <path d="M11 8h2"></path>
+                                    <path d="M16 11v2"></path>
+                                </svg>
+                                按键
+                            </div>
+                            <div class="button-grid" id="button-grid"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="donate-modal-backdrop" id="donate-modal-backdrop">
+        <div class="donate-modal" id="donate-modal">
+            <button class="donate-modal-close btn-icon" id="donate-modal-close" aria-label="关闭">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="donate-heart-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+                </svg>
+            </div>
+            <h2 class="donate-modal-title">您的支持<br><span class="gradient-text">是我们前进最大的动力</span></h2>
+            <p class="donate-modal-desc">ZhengToolStudio 是由独立开发者用心打造的纯净工具集。我们始终坚持<strong>无广告、无干扰</strong>的产品理念，您的每一份支持，都将直接用于服务器运维与新功能研发。</p>
+            <div class="donate-features">
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                        <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                        <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                    </svg>
+                    <span>服务器运维</span>
+                </div>
+                <div class="donate-feature-divider"></div>
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+                    </svg>
+                    <span>功能迭代</span>
+                </div>
+                <div class="donate-feature-divider"></div>
+                <div class="donate-feature-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2v2"></path>
+                        <path d="M14 2v2"></path>
+                        <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path>
+                        <path d="M6 2v2"></path>
+                    </svg>
+                    <span>开发者咖啡</span>
+                </div>
+            </div>
+            <div class="donate-pay-grid">
+                <div class="donate-pay-card donate-pay-card-wechat">
+                    <div class="donate-pay-glow"></div>
+                    <div class="donate-pay-icon donate-pay-wechat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                            <path d="M12 18h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="donate-pay-title">微信支付</h3>
+                    <p class="donate-pay-hint">微信扫一扫，金额随意</p>
+                    <div class="donate-qr-wrap">
+                        <div class="donate-qr-inner">
+                            <img src="../images/wechat-qr.png" alt="微信赞赏码" class="donate-qr-img">
+                        </div>
+                        <div class="donate-qr-corner donate-qr-corner-tl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-tr"></div>
+                        <div class="donate-qr-corner donate-qr-corner-bl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-br"></div>
+                    </div>
+                </div>
+                <div class="donate-pay-card donate-pay-card-alipay">
+                    <div class="donate-pay-glow"></div>
+                    <div class="donate-pay-icon donate-pay-alipay">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                            <path d="M7 12h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="donate-pay-title">支付宝</h3>
+                    <p class="donate-pay-hint">支付宝扫一扫，感谢支持</p>
+                    <div class="donate-qr-wrap">
+                        <div class="donate-qr-inner">
+                            <img src="../images/alipay-qr.png" alt="支付宝赞赏码" class="donate-qr-img">
+                        </div>
+                        <div class="donate-qr-corner donate-qr-corner-tl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-tr"></div>
+                        <div class="donate-qr-corner donate-qr-corner-bl"></div>
+                        <div class="donate-qr-corner donate-qr-corner-br"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/gamepad-app.js"></script>
+    <script src="../js/donation.js"></script>
+    <script src="/online-socket/socket.io.js"></script>
+    <script src="../js/online-counter.js"></script>
+</body>
+</html>

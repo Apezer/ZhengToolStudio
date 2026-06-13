@@ -1,0 +1,1060 @@
+/* ===== Gamepad Tool Page ===== */
+
+.gamepad-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: var(--sp-12) var(--sp-24);
+    background: rgba(248, 249, 250, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--md-outline-variant);
+    gap: var(--sp-12);
+}
+
+[data-theme="dark"] .gamepad-header {
+    background: rgba(30, 30, 30, 0.92);
+}
+
+.gamepad-main {
+    padding: var(--sp-8) 0 var(--sp-48);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-20);
+}
+
+.gamepad-device-name {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    color: var(--md-on-surface);
+    margin-bottom: var(--sp-8);
+}
+
+.gamepad-device-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-label);
+}
+
+.gamepad-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    padding: var(--sp-4) var(--sp-12);
+    border-radius: var(--shape-full);
+    background: var(--md-surface-dim);
+}
+
+.gamepad-pill.supported {
+    color: var(--md-success);
+    background: var(--md-success-container);
+}
+
+.gamepad-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.gamepad-layout {
+    display: grid;
+    grid-template-columns: minmax(520px, 1.35fr) minmax(340px, 0.85fr);
+    gap: var(--sp-16);
+    align-items: start;
+}
+
+#gamepad-dashboard > .card:first-child {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#gamepad-dashboard > .vibration-card {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#gamepad-dashboard > .gamepad-card:not(.card) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.gamepad-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-14, 0.875rem);
+}
+
+.gamepad-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+}
+
+.gamepad-card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-title);
+    font-weight: 600;
+    color: var(--md-on-surface);
+}
+
+.gamepad-card-title svg {
+    color: var(--md-primary);
+    flex-shrink: 0;
+}
+
+/* ===== Xbox controller visual ===== */
+.xbox-visual {
+    padding: var(--sp-8) 0 0;
+    background: var(--md-surface);
+}
+
+.xbox-controller-stage {
+    --controller-scale: 1;
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    aspect-ratio: 750 / 630.46;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.xbox-controller {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 630px;
+    transform: scale(var(--controller-scale));
+    transform-origin: top left;
+    background: url('../images/xbox-assets/base.svg') no-repeat center / 750px 630px;
+}
+
+.xbox-controller.disconnected {
+    background-image: url('../images/xbox-assets/disconnected.svg');
+}
+
+.xbox-controller.disconnected > div:not(.quadrant) {
+    display: none;
+}
+
+.xbox-controller .triggers {
+    width: 446px;
+    height: 121px;
+    position: absolute;
+    left: 152px;
+    top: 0;
+}
+
+.xbox-controller .trigger {
+    width: 88px;
+    height: 121px;
+    background: url('../images/xbox-assets/trigger.svg') no-repeat;
+    opacity: 0;
+}
+
+.xbox-controller .trigger.left {
+    float: left;
+    background-position: 0 0;
+}
+
+.xbox-controller .trigger.right {
+    float: right;
+    transform: rotateY(180deg);
+}
+
+.xbox-controller .bumpers {
+    position: absolute;
+    width: 536px;
+    height: 61px;
+    left: 107px;
+    top: 129px;
+}
+
+.xbox-controller .bumper {
+    width: 170px;
+    height: 61px;
+    background: url('../images/xbox-assets/bumper.svg') no-repeat;
+    opacity: 0;
+}
+
+.xbox-controller .bumper.pressed {
+    opacity: 1;
+}
+
+.xbox-controller .bumper.left {
+    float: left;
+}
+
+.xbox-controller .bumper.right {
+    float: right;
+    transform: rotateY(180deg);
+}
+
+.xbox-controller .arrows {
+    position: absolute;
+    width: 141px;
+    height: 33px;
+    top: 264px;
+    left: 306px;
+}
+
+.xbox-controller .back,
+.xbox-controller .start {
+    background: url('../images/xbox-assets/start-select.svg') no-repeat;
+    width: 33px;
+    height: 33px;
+    opacity: 0;
+}
+
+.xbox-controller .back.pressed,
+.xbox-controller .start.pressed {
+    opacity: 1;
+}
+
+.xbox-controller .back {
+    float: left;
+}
+
+.xbox-controller .start {
+    background-position: -34px 0;
+    float: right;
+}
+
+.xbox-controller .quadrant {
+    position: absolute;
+    background: url('../images/xbox-assets/quadrant.svg') no-repeat;
+    height: 45px;
+    width: 45px;
+    top: 258px;
+    left: 354px;
+    z-index: 0;
+}
+
+.xbox-controller .p0 { transform: rotate(0deg); }
+.xbox-controller .p1 { transform: rotate(90deg); }
+.xbox-controller .p2 { transform: rotate(270deg); }
+.xbox-controller .p3 { transform: rotate(180deg); }
+
+.xbox-controller .abxy {
+    position: absolute;
+    width: 153px;
+    height: 156px;
+    top: 192px;
+    left: 488px;
+}
+
+.xbox-controller .button {
+    position: absolute;
+    background: url('../images/xbox-assets/abxy.svg') no-repeat;
+    width: 48px;
+    height: 48px;
+}
+
+.xbox-controller .button.pressed {
+    background-position-y: -48px;
+    margin-top: 5px;
+}
+
+.xbox-controller .button.a {
+    background-position: 0 0;
+    top: 108px;
+    left: 55px;
+}
+
+.xbox-controller .button.b {
+    background-position: -49px 0;
+    top: 58px;
+    right: 0;
+}
+
+.xbox-controller .button.x {
+    background-position: -98px 0;
+    top: 58px;
+    left: 4px;
+}
+
+.xbox-controller .button.y {
+    background-position: -147px 0;
+    left: 55px;
+    top: 7px;
+}
+
+.xbox-controller .sticks {
+    position: absolute;
+    width: 371px;
+    height: 196px;
+    top: 239px;
+    left: 144px;
+}
+
+.xbox-controller .stick {
+    position: absolute;
+    background: url('../images/xbox-assets/stick.svg') no-repeat;
+    background-position: -85px 0;
+    height: 83px;
+    width: 83px;
+}
+
+.xbox-controller .stick.pressed {
+    background-position: 0 0;
+}
+
+.xbox-controller .stick.left {
+    top: 0;
+    left: 0;
+}
+
+.xbox-controller .stick.right {
+    top: 113px;
+    left: 288px;
+}
+
+.xbox-controller .dpad {
+    position: absolute;
+    width: 110px;
+    height: 111px;
+    top: 345px;
+    left: 223px;
+}
+
+.xbox-controller .face {
+    background: url('../images/xbox-assets/dpad.svg') no-repeat;
+    position: absolute;
+    opacity: 0;
+}
+
+.xbox-controller .face.pressed {
+    opacity: 1;
+}
+
+.xbox-controller .face.up {
+    background-position: -36px 0;
+    left: 38px;
+    top: 0;
+    width: 34px;
+    height: 56px;
+}
+
+.xbox-controller .face.up.pressed {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(26, 115, 232, 0.5));
+}
+
+.xbox-controller .face.down {
+    left: 38px;
+    bottom: 0;
+    width: 34px;
+    height: 56px;
+}
+
+.xbox-controller .face.left {
+    background-position: 0 -93px;
+    width: 55px;
+    height: 35px;
+    top: 38px;
+    left: 0;
+}
+
+.xbox-controller .face.right {
+    background-position: 0 -57px;
+    width: 55px;
+    height: 35px;
+    top: 38px;
+    right: 0;
+}
+
+/* ===== Controller header ===== */
+.visual-card-header {
+    align-items: flex-start;
+}
+
+.visual-subtitle {
+    margin-top: var(--sp-4);
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-label);
+}
+
+.visual-card-header .gamepad-device-meta {
+    margin-top: var(--sp-12);
+}
+
+.visual-header-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--sp-12);
+}
+
+.visual-header-tools .gamepad-actions .btn {
+    min-height: 34px;
+    padding: var(--sp-4) var(--sp-16);
+}
+
+.player-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: 5px;
+    border-radius: var(--shape-lg);
+    background: var(--md-surface-dim);
+    border: 1px solid var(--md-outline-variant);
+    flex-shrink: 0;
+}
+
+.player-tab {
+    min-width: 48px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+    border-radius: var(--shape-md);
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-label);
+    font-weight: 700;
+}
+
+.player-tab::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: var(--shape-full);
+    background: var(--md-outline-variant);
+}
+
+.player-tab.active {
+    color: var(--md-on-surface);
+    background: var(--md-surface);
+    box-shadow: var(--elevation-1);
+}
+
+.player-tab.active::after {
+    background: var(--md-primary);
+}
+
+.visual-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-24);
+    padding: 0 0 var(--sp-16);
+    color: var(--md-on-surface-variant);
+    font-size: var(--fs-caption);
+}
+
+.visual-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--shape-full);
+    display: inline-block;
+}
+
+.legend-dot.active {
+    background: var(--md-primary);
+}
+
+.legend-dot.idle {
+    background: var(--md-outline-variant);
+}
+
+/* ===== Vibration card ===== */
+.vibration-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.vibration-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    height: 96px;
+    background: linear-gradient(180deg, rgba(26, 115, 232, 0.08), transparent);
+    pointer-events: none;
+}
+
+.vibration-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.vibration-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+}
+
+.vibration-title-left {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+}
+
+.vibration-title-left svg {
+    color: var(--md-primary);
+    flex-shrink: 0;
+}
+
+.vibration-title-right {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    flex-shrink: 0;
+}
+
+.vibration-title-right .metric-subtle {
+    white-space: nowrap;
+}
+
+.vibration-mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-10, 0.625rem);
+}
+
+.vibration-mode-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-10, 0.625rem);
+    min-height: 72px;
+    padding: var(--sp-12) var(--sp-14, 0.875rem);
+    border-radius: var(--shape-lg);
+    border: 1px solid var(--md-outline-variant);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
+        var(--md-surface-dim);
+    color: var(--md-on-surface);
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: transform var(--motion-std), border-color var(--motion-std), box-shadow var(--motion-std), background var(--motion-std);
+    position: relative;
+    text-align: left;
+}
+
+.vibration-mode-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--shape-md);
+    background: var(--md-surface-container);
+    color: var(--md-on-surface-variant);
+    flex-shrink: 0;
+    transition: background var(--motion-std), color var(--motion-std);
+}
+
+.vibration-mode-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.vibration-mode-btn strong {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.vibration-mode-btn .vibration-mode-text span {
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+    line-height: 1.2;
+}
+
+.vibration-mode-params {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--md-on-surface-variant);
+    opacity: 0.6;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-self: flex-end;
+    line-height: 1;
+}
+
+.vibration-mode-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--md-primary);
+    box-shadow: 0 8px 20px rgba(26, 115, 232, 0.12);
+    background:
+        linear-gradient(180deg, rgba(234, 243, 255, 0.9), rgba(234, 243, 255, 0.2)),
+        var(--md-surface);
+}
+
+.vibration-mode-btn:hover:not(:disabled) .vibration-mode-icon {
+    background: var(--md-primary-container);
+    color: var(--md-primary);
+}
+
+.vibration-mode-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.vibration-mode-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* Vibration playing state */
+.vibration-mode-btn.playing {
+    border-color: var(--md-primary);
+    background: var(--md-primary-container);
+    animation: vibration-shake 0.12s linear infinite alternate;
+}
+
+.vibration-mode-btn.playing .vibration-mode-icon {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+}
+
+.vibration-mode-btn.playing strong {
+    color: var(--md-primary);
+}
+
+@keyframes vibration-shake {
+    0% { transform: translateX(-1px) translateY(-1px); }
+    25% { transform: translateX(1px) translateY(0); }
+    50% { transform: translateX(-1px) translateY(1px); }
+    75% { transform: translateX(1px) translateY(-1px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+/* Visual wave indicator */
+.vibration-visual-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-4) 0 0;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity var(--motion-std), height var(--motion-std);
+}
+
+.vibration-visual-indicator.active {
+    opacity: 1;
+    height: 32px;
+}
+
+.vibration-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+}
+
+.vibration-wave span {
+    display: block;
+    width: 4px;
+    height: 8px;
+    background: var(--md-primary);
+    border-radius: var(--shape-full);
+    animation: wave-idle 1s ease-in-out infinite;
+}
+
+.vibration-visual-indicator.active .vibration-wave span {
+    animation: wave-active 0.3s ease-in-out infinite alternate;
+}
+
+.vibration-wave span:nth-child(1) { animation-delay: 0s; }
+.vibration-wave span:nth-child(2) { animation-delay: 0.06s; }
+.vibration-wave span:nth-child(3) { animation-delay: 0.12s; }
+.vibration-wave span:nth-child(4) { animation-delay: 0.06s; }
+.vibration-wave span:nth-child(5) { animation-delay: 0s; }
+
+@keyframes wave-idle {
+    0%, 100% { height: 8px; opacity: 0.4; }
+    50% { height: 14px; opacity: 0.6; }
+}
+
+@keyframes wave-active {
+    0% { height: 6px; opacity: 0.6; }
+    100% { height: 24px; opacity: 1; }
+}
+
+[data-theme="dark"] .vibration-mode-btn {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)),
+        var(--md-surface-dim);
+}
+
+[data-theme="dark"] .vibration-mode-btn:hover:not(:disabled) {
+    background:
+        linear-gradient(180deg, rgba(138, 180, 248, 0.12), rgba(138, 180, 248, 0.04)),
+        var(--md-surface);
+}
+
+/* ===== Status panel ===== */
+.axis-grid,
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+}
+
+.axis-item,
+.metric-item {
+    padding: var(--sp-16);
+    border-radius: var(--shape-lg);
+    background: var(--md-surface-dim);
+    border: 1px solid var(--md-outline-variant);
+}
+
+.axis-item h3,
+.metric-item h3 {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface);
+    margin-bottom: var(--sp-8);
+}
+
+.metric-value {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    color: var(--md-on-surface);
+}
+
+.metric-subtle {
+    font-size: var(--fs-caption);
+    color: var(--md-on-surface-variant);
+}
+
+.axis-row {
+    display: grid;
+    grid-template-columns: 24px 1fr 56px;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-caption);
+    color: var(--md-on-surface-variant);
+}
+
+.axis-track {
+    position: relative;
+    height: 8px;
+    border-radius: var(--shape-full);
+    background: var(--md-surface-container-high);
+    overflow: hidden;
+}
+
+.axis-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0%;
+    background: var(--md-primary);
+}
+
+.status-axis-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-12);
+}
+
+.stick-status-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10, 0.625rem);
+    padding: var(--sp-14, 0.875rem);
+}
+
+.stick-status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+}
+
+.stick-status-head h3 {
+    margin-bottom: 0;
+}
+
+.stick-status-body {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-12);
+}
+
+.stick-mini {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: var(--shape-full);
+    background:
+        radial-gradient(circle, var(--md-surface) 0 11px, transparent 12px),
+        var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.stick-mini-cross {
+    position: absolute;
+    background: var(--md-outline-variant);
+    opacity: 0.9;
+}
+
+.stick-mini-cross.horizontal {
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 1px;
+}
+
+.stick-mini-cross.vertical {
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    width: 1px;
+}
+
+.stick-mini-deadzone {
+    position: absolute;
+    inset: 26px;
+    border-radius: var(--shape-full);
+    border: 1px dashed var(--md-outline);
+    opacity: 0.8;
+}
+
+.stick-mini-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--shape-full);
+    background: var(--md-on-surface-variant);
+    box-shadow: 0 0 0 5px rgba(95, 99, 104, 0.12);
+    transform: translate(-50%, -50%);
+    transition: transform 80ms linear, background 80ms ease, box-shadow 80ms ease;
+}
+
+.stick-mini-dot.active {
+    background: var(--md-primary);
+    box-shadow: 0 0 0 6px var(--md-primary-light);
+}
+
+.axis-lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-8);
+    min-width: 0;
+}
+
+.trigger-status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-12);
+}
+
+.trigger-status-card {
+    padding: var(--sp-14, 0.875rem);
+    border-radius: var(--shape-lg);
+    background: var(--md-surface-dim);
+    border: 1px solid var(--md-outline-variant);
+}
+
+.trigger-status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+    margin-bottom: var(--sp-8);
+}
+
+.trigger-status-head h3 {
+    font-size: var(--fs-label);
+    color: var(--md-on-surface);
+    margin: 0;
+}
+
+.trigger-status-head span {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    color: var(--md-primary);
+}
+
+.trigger-status-track {
+    height: 10px;
+    border-radius: var(--shape-full);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), var(--md-outline-variant));
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.trigger-status-fill {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0) 46%),
+        linear-gradient(90deg, #EAF3FF 0%, #8EC5FF 48%, #1A73E8 100%);
+    box-shadow: 0 0 10px rgba(26, 115, 232, 0.22);
+    transition: width 80ms linear;
+}
+
+[data-theme="dark"] .trigger-status-track {
+    background: linear-gradient(180deg, #3A3D42, var(--md-surface-container-high));
+}
+
+[data-theme="dark"] .trigger-status-fill {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 48%),
+        linear-gradient(90deg, #D9ECFF 0%, #75B8FF 48%, #8AB4F8 100%);
+    box-shadow: 0 0 12px rgba(138, 180, 248, 0.24);
+}
+
+/* ===== Button grid ===== */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: var(--sp-8);
+}
+
+.button-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    padding: var(--sp-8) var(--sp-12);
+    border-radius: var(--shape-md);
+    background: var(--md-surface-dim);
+    border: 1px solid var(--md-outline-variant);
+    font-size: var(--fs-caption);
+    color: var(--md-on-surface-variant);
+}
+
+.button-chip.pressed {
+    background: var(--md-primary-container);
+    border-color: var(--md-primary);
+    color: var(--md-primary);
+    font-weight: 700;
+}
+
+/* ===== Empty state ===== */
+.empty-state {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-12);
+    text-align: center;
+    color: var(--md-on-surface-variant);
+}
+
+.empty-state svg {
+    color: var(--md-primary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+    .gamepad-layout,
+    .axis-grid,
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #gamepad-dashboard > .card:first-child,
+    #gamepad-dashboard > .vibration-card,
+    #gamepad-dashboard > .gamepad-card:not(.card) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .gamepad-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .visual-card-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visual-header-tools {
+        align-items: stretch;
+    }
+
+    .player-tabs {
+        width: fit-content;
+    }
+
+    .visual-header-tools .gamepad-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .gamepad-header {
+        padding: var(--sp-8) var(--sp-12);
+    }
+
+    .back-link span {
+        display: none;
+    }
+
+    .header-title {
+        font-size: var(--fs-body);
+    }
+
+    .player-tabs {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .player-tab {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .visual-legend {
+        gap: var(--sp-16);
+    }
+
+    .vibration-mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trigger-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stick-status-body {
+        grid-template-columns: 1fr;
+    }
+
+    .stick-mini {
+        justify-self: center;
+    }
+}
